@@ -1,6 +1,43 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { slugify, wordCount, truncate } from '../src/text.js'
+import { slugify, wordCount, truncate, titleCase } from '../src/text.js'
+
+test('titleCase maiusculiza a primeira letra de cada palavra', () => {
+  assert.equal(titleCase('olá mundo bonito'), 'Olá Mundo Bonito')
+})
+
+test('titleCase preserva e maiusculiza acentos', () => {
+  assert.equal(titleCase('ação é útil'), 'Ação É Útil')
+  assert.equal(titleCase('çedilha ãpice õnibus ünico'), 'Çedilha Ãpice Õnibus Ünico')
+  assert.equal(titleCase('ÁGUA'), 'ÁGUA')
+})
+
+test('titleCase não altera o resto da palavra (não minusculiza)', () => {
+  assert.equal(titleCase('aGUA iPhone'), 'AGUA IPhone')
+})
+
+test('titleCase preserva espaços, tabs e bordas exatamente', () => {
+  assert.equal(titleCase('  um   dois\ttrês\n quatro  '), '  Um   Dois\tTrês\n Quatro  ')
+  assert.equal(titleCase('   '), '   ')
+})
+
+test('titleCase de string vazia é vazio', () => {
+  assert.equal(titleCase(''), '')
+})
+
+test('titleCase: hífen e apóstrofo não iniciam palavra nova', () => {
+  assert.equal(titleCase('guarda-chuva d\'água'), 'Guarda-chuva D\'água')
+})
+
+test('titleCase mantém caractere inicial que não é letra', () => {
+  assert.equal(titleCase('1a "citação"'), '1a "citação"')
+})
+
+test('titleCase rejeita input que não é string com TypeError', () => {
+  for (const input of [42, null, undefined, {}, ['a']]) {
+    assert.throws(() => titleCase(input), TypeError)
+  }
+})
 
 test('slugify remove acentos e junta com hífen', () => {
   assert.equal(slugify('Olá, Mundo Bonito!'), 'ola-mundo-bonito')

@@ -12,6 +12,16 @@ export function wordCount(input) {
   return words.length
 }
 
+// Maiusculiza só o primeiro caractere de cada palavra (separada por whitespace)
+// e mantém o resto e os espaços como vieram. Hífen e apóstrofo não separam
+// palavras. Usa toUpperCase, que não depende de locale ('ß' vira 'SS').
+export function titleCase(input) {
+  if (typeof input !== 'string') {
+    throw new TypeError('input deve ser string')
+  }
+  return input.replace(/(?<=^|\s)\S/gu, (c) => c.toUpperCase())
+}
+
 // Limita `input` a `max` unidades UTF-16 (String.length), terminando com '…'
 // quando corta. Um par substituto (emoji) pode ser cortado ao meio e grafemas
 // compostos não são tratados.
