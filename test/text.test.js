@@ -33,8 +33,12 @@ test('titleCase mantém caractere inicial que não é letra', () => {
   assert.equal(titleCase('1a "citação"'), '1a "citação"')
 })
 
+test('titleCase maiusculiza letra fora do BMP (par substituto)', () => {
+  assert.equal(titleCase('𐐨abc'), '𐐀abc')
+})
+
 test('titleCase rejeita input que não é string com TypeError', () => {
-  for (const input of [42, null, undefined, {}, ['a']]) {
+  for (const input of [42, null, undefined, {}, ['a'], new String('a')]) {
     assert.throws(() => titleCase(input), TypeError)
   }
 })
